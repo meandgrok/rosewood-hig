@@ -145,3 +145,19 @@ MY_SKIN.dsc/
 ```
 
 Define the role tokens in this chapter, including the `--dex-role-cta-*`, `--dex-role-toast-*`, `--dex-role-tip-*`, and `--dex-role-term-*` sets, and your pack will dress the desk, the Store, menus, toasts, tooltips, the terminal, and every ROM that follows this handbook.
+
+## Cabinet House Color Contract
+
+Every Mira DSC (`.dsc`) skin **must** define consistent tokens for the five Rosewood cabinet houses (`IO`, `CU`, `AB`, `DX`, `TPS`). Skins are free to tone, desaturate, deepen, or warm each color so it harmonizes with the skin's environment (dark glass, pale paper, retro themes, etc.), **but every house must stay strictly inside its canonical hue family** so cabinet meaning never drifts between skins:
+
+| House | Role | Canonical Hue Family | Reference Base |
+| --- | --- | --- | --- |
+| `IO` | Librarian (facts, plain metadata) | **Green** | `#3D6B48` |
+| `CU` | Gamemaker (links, threads, story wiring) | **Amber / Gold** | `#C9892D` |
+| `AB` | Detective (rumors, clues, mysteries, discrepancies) | **Red** | `#C4202A` |
+| `DX` | Developer (properties, grammar, technical state) | **Cyan / Teal** | `#55FFFF` (toned deeper on light skins for readability) |
+| `TPS` | Stamps (timestamps, recurrences) | **Neutral Slate / Silver** | `#9AA0AB` (rides the skin's neutral ink/border/fill) |
+
+Rules for every `.dsc` skin and cabinet-aware ROM (`sideCAB`, `datBOX`, and future cabinet ROMs):
+- Never reassign a house to a different hue family (e.g. `AB` is always red; `IO` is always green).
+- Tone each house's ink, border, and subtle pill/strip fill for the active skin so every label, chip, and badge meets **WCAG AA (`>= 4.5:1`)** text contrast in both dark and light skins (for example, deepening bright cyan `DX` and warm gold `CU` into readable teal and antique bronze on Solar Alabaster).
