@@ -103,3 +103,8 @@ Look at the screenshots. Check them against the previous version's screenshots. 
 - [ ] The quick checklist in the [README](README.md) passes.
 - [ ] The release notes are written in plain English.
 - [ ] The version follows the maturity rule: `v0.x.x` while early, `v1.0.0` only for a tested, posh release.
+## Mandatory HIG-First & Proof-First Gate (Locked Dec 27, 2026)
+
+1. **Read the HIG before writing code.** Every ROM build or UI polish pass must read `meandgrok/rosewood-hig` (`/workspace/rosewood-hig/`) first and verify every interactive element against it.
+2. **Real docked verification for dockable ROMs.** Any ROM that docks inside Rosewood OS (such as `sideCAB`) must be visually verified *actually docked inside a local scratch Rosewood OS instance* (never only via a simulated hidden header), confirming zero double-chrome, zero overlap, and clean upper-rail alignment.
+3. **Proof gates against the HIG *before* Kitten reviews.** Send every candidate ROM build through `@proof · ROM tester` with an explicit HIG audit (title bar rule, borderless ghost controls, zero chunky button rows, zero pill overflows, contrast >= 4.5:1 in Orbital Obsidian & Solar Alabaster, zero dropped features) *before* presenting it to Kitten for final sign-off.

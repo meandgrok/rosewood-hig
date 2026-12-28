@@ -103,3 +103,9 @@ Ask of every action: is this something people do every day in this ROM? If yes, 
 - [ ] Signature everyday actions are visible on the canvas; `⋯` holds only rare utilities.
 - [ ] No colors are hardcoded in the ROM's stylesheet.
 - [ ] The same structure is used across ROMs, so moving between `fileCAB`, `roseDOC`, and `datBOX` feels like staying in one place.
+## Borderless Ghost Icons & Quiet Secondary Controls (Locked Dec 27, 2026)
+
+- **Top-bar and secondary toolbar controls must be quiet borderless ghost icons at rest.** Do not wrap secondary utility controls (`Pin`, `⋯`, `?`, alignment, color fill, sort) in chunky pill borders, high-contrast outlines, or heavy boxes. At rest they sit cleanly on the bar surface with zero border and reveal a subtle surface fill only on hover or when active/open.
+- **Use Rosewood monochrome SVG icons instead of words** wherever a standard icon exists (for example, a monochrome pushpin SVG for `Pin` with a custom Rosewood tooltip, rather than a text button reading `Pin`, and a monochrome fill-droplet SVG rather than a rainbow color wheel).
+- **No filler sidebars.** Only include a left rail when it serves real primary navigation or houses the ROM's core search/filter workflow (as in `fileCAB` or `fileFIND`). Never invent a left rail filled with explainer paragraphs, walls of pills, and empty vertical space.
+- **Rare utilities belong in `⋯`, never permanently on canvas.** Low-frequency utilities such as `Open by path…` live inside the `⋯` overflow menu (opening a custom Rosewood modal when selected) rather than taking up a permanent footer or header row.
