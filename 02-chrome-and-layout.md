@@ -14,7 +14,7 @@ Option 1 has three parts:
 
 The top bar (`.rw-win-bar`, 42–44px tall) belongs to Rosewood OS.
 
-- **Left:** the ROM's Atari cartridge icon (`.rw-cart-btn`, 30×30px), then the ROM title in Alice Case.
+- **Left:** the ROM's Atari cartridge icon (`.rw-cart-btn`, 30×30px), then the ROM's official Alice Case application name — optionally followed by a middot (`·`) and the active file or item name when one is open (for example, `roseIMG · Sunny hills`, `roseCELL · Harbor Ledger`, `sideCAB · field-notes`). **Never drop or replace the application name** with only the file name.
 - **Right:** the centered window controls, drawn as inline SVG: minimize, maximize, close.
 - **Top edge:** an optional 2px horizon beam (`--dex-role-win-beam`), teal fading into brass.
 
@@ -94,6 +94,7 @@ Ask of every action: is this something people do every day in this ROM? If yes, 
 ## Adoption checklist
 
 - [ ] Exactly one top bar, owned by Rosewood OS.
+- [ ] Title bar always leads with the ROM's official Alice Case app name (`AppName` or `AppName · FileName`), never only the file name.
 - [ ] The cartridge icon opens Dress-up…, Open Help booklet (when present), and Restart ROM.
 - [ ] Search lives in the rail and expands in place.
 - [ ] The default place is labeled **My Files**.
