@@ -13,7 +13,7 @@ This handbook is the shared design language for that desk. It explains how the R
 | [01 · Host and ROM architecture](01-host-and-rom-architecture.md) | The desk host, the portable Model 2 folders, Alice Case naming, the Start Menu shelves, one repo per ROM, `.rom` releases, version maturity, and how to build and test a Pocket ROM. |
 | [02 · Chrome and layout](02-chrome-and-layout.md) | Option 1: Cartridge Menu + Clean Canvas. One top bar, the cartridge menu, the calm left rail, the spacious canvas, and the anti-hamburger-cramming rule. |
 | [03 · Mira DSC and the visual bar](03-mira-dsc-and-visual-bar.md) | The luxury default skins versus community `.dsc` packs, and the locked Mira DSC token reference, including the quiet brass and bronze primary button. |
-| [04 · Interaction and components](04-interaction-and-components.md) | Toggle symmetry, hidden unavailable actions, shared icons, right-click menus, custom tooltips and dialogs, standardized toasts, Mira Terminal, and keyboard shortcuts. |
+| [04 · Interaction and components](04-interaction-and-components.md) | Toggle symmetry, hidden unavailable actions, shared icons, right-click menus, custom tooltips and dialogs, standardized toasts, Mira Terminal, keyboard shortcuts, and the `sideCAB` selection broadcast. |
 | [05 · Action icons](05-action-icons.md) | The shared Rosewood OS SVG action-icon kit, with the sprite in [`assets/rosewood-action-icons-sprite.svg`](assets/rosewood-action-icons-sprite.svg). |
 | [06 · Store and release gate](06-store-and-release-gate.md) | The Rosewood Store standard, and the hard UI release gate every interface change must pass. |
 
@@ -34,6 +34,7 @@ Before you call a ROM ready for Rosewood OS, walk this list:
 - [ ] **Right-click menus.** 27px rows, 12px type, a crisp 1px rim, an icon beside every action, and spellcheck suggestions in text fields.
 - [ ] **No native chrome.** No browser `title` tooltips and no `alert`, `confirm`, or `prompt` dialogs. Use `data-tip` and the Rosewood modal.
 - [ ] **Toasts.** Transient messages go through the standardized top-center toast, and meaningful actions are recorded in the session log. A hosted ROM forwards its toasts to that host bus with `postMessage`. Mira Terminal session logs are saved to disk as browsable history, and the terminal button uses the backwards-K glyph.
+- [ ] **`sideCAB` selection.** Selecting or opening a `roseDOC` or cabinet-backed item (including in `datBOX`) broadcasts it to `sideCAB` through the desk, and clearing the selection clears `sideCAB`.
 - [ ] **Keyboard.** Everyday actions have shortcuts, and the ROM can show its shortcut list.
 - [ ] **Your files stay yours.** User documents live in `my-files/`; per-ROM working data lives in `app-data/<rom>/`. Updates replace code, never data.
 - [ ] **Release gate.** Audit the change against the previous version so no feature or mental model is silently dropped, then verify every interactive state with live screenshots in both Orbital Obsidian and Solar Alabaster.

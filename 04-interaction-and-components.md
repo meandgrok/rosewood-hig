@@ -167,6 +167,37 @@ Conventions that already hold across the desk:
 
 Single-letter shortcuts must not fire while the person is typing in a text field. Show a shortcut beside its action in menus, and in the tooltip of icon buttons.
 
+## 8. sideCAB selection
+
+**Rosewood OS `sideCAB` Selection Rule (locked Dec 28, 2026).** Any ROM that selects or opens a `roseDOC`, or any item that has cabinet data (including `datBOX` cards and `.md` pages), must broadcast that selection to `sideCAB`, so `sideCAB` shows that item's cabinet data automatically. When the ROM leaves that item (a folder or bin, the deck root, another deck, or a deleted or moved item), it broadcasts a cleared selection so `sideCAB` does not keep showing the previous item's cabinet.
+
+### The broadcast contract
+
+The ROM never talks to `sideCAB` directly. It tells the desk host, and the host relays to the docked `sideCAB` and to a popped-out `sideCAB`.
+
+1. **ROM to host.** A seated ROM uses the desk bridge that the host loads into it (`desk-embed.js`):
+
+```js
+// a roseDOC or cabinet-backed item is selected or opened
+window.__DESK_EMBED.post("active", { path: "/absolute/path/to/field-notes.rosedoc" });
+
+// the selection is cleared (nothing cabinet-backed is selected any more)
+window.__DESK_EMBED.post("active", { path: "" });
+```
+
+The bridge sends `window.parent.postMessage({ desk: "cc.srf", t: "active", path, id }, deskOrigin)`. `path` is the absolute path on disk of the `.rosedoc` folder (or a file inside it) or of the loose `.md` page. An empty `path` means "nothing selected".
+
+2. **Host relay.** The host accepts `t: "active"` only from its own seated ROM frames. It remembers the latest path for each window, including a cleared one. It forwards `{ desk: "cc.srf", t: "active", path }` to `sideCAB` only when the sending window is the front window. When another window comes to the front, the host sends that window's last announced selection, or its clear.
+
+3. **`sideCAB`.** `sideCAB` accepts `{ desk: "cc.srf", t: "active", path }` only from its parent desk. With a path, it opens that item's cabinet. The path must sit under a File Cabinet connector. A `.rosedoc` folder, or anything inside it, opens as a `roseDOC`; a loose `.md` shows its "File it" prompt. With an empty path, `sideCAB` returns to its neutral prompt ("Open a file to see its cabinet."). A pinned `sideCAB` ignores both, and a clear is also ignored while `sideCAB` has unsaved cabinet edits.
+
+### ROM duties
+
+- Announce after every selection change, however it happened: a click, the keyboard, a wiki link or crate link, a deep link or host `open-path`, history back and forward, or an agent follow.
+- Announce a clear when the selected item is no longer a `roseDOC` or cabinet-backed item.
+- Do not re-send the same selection on routine refreshes, and do not send a clear on startup before the ROM has shown any cabinet item, so opening a ROM does not wipe what `sideCAB` shows.
+- A ROM running outside the desk has no `__DESK_EMBED`; skip the broadcast quietly.
+
 ## Interaction checklist
 
 - [ ] Every opener is also a closer.
@@ -178,3 +209,4 @@ Single-letter shortcuts must not fire while the person is typing in a text field
 - [ ] A hosted ROM forwards its toasts to the host toast bus with `postMessage`, and does not keep a second local toast.
 - [ ] Mira Terminal session logs are saved to disk as browsable history, and the terminal button uses the backwards-K glyph.
 - [ ] Everyday actions have keyboard shortcuts, and the shortcut list can be shown.
+- [ ] Selecting or opening a `roseDOC` or cabinet-backed item broadcasts `{ desk: "cc.srf", t: "active", path }` to the desk, and leaving it broadcasts an empty `path`, so `sideCAB` follows the selection.
