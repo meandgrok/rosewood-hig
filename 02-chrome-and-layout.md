@@ -44,6 +44,8 @@ The rail (`.rw-rail`, 230–250px wide) is for places, not actions.
 
 The rail collapses cleanly, leaving the canvas the full width. The control that collapses it must expand it again (toggle symmetry).
 
+**Collapsed Sidebar Rail Rule (locked Dec 27, 2026).** When a ROM's sidebar is collapsed, the collapse/expand toggle stays anchored in the exact same position where the person clicked to close it. It must not jump to a different spot. The collapsed state must leave a clear, posh collapsed rail strip, so the rail is still visible and easy to reopen. A lone toggle floating in empty space, or a rail that slides fully off-screen, does not meet this rule. On a narrow window the open rail may appear as a slide-over, but the toggle still stays in that same anchored spot and the collapsed strip stays visible.
+
 Call the person's default folder **My Files**. Never call it "Rosewood".
 
 ## The spacious canvas
@@ -97,6 +99,7 @@ Ask of every action: is this something people do every day in this ROM? If yes, 
 - [ ] Title bar always leads with the ROM's official Alice Case app name (`AppName` or `AppName · FileName`), never only the file name.
 - [ ] The cartridge icon opens Dress-up…, Open Help booklet (when present), and Restart ROM.
 - [ ] Search lives in the rail and expands in place.
+- [ ] A collapsed sidebar keeps its toggle in the same spot and leaves a visible collapsed rail strip.
 - [ ] The default place is labeled **My Files**.
 - [ ] The crumb is plain muted text, shown only when nested.
 - [ ] One primary action per view, drawn with `--dex-role-cta-*`.

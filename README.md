@@ -24,7 +24,7 @@ Before you call a ROM ready for Rosewood OS, walk this list:
 - [ ] **Name.** The display name is Alice Case (`lowerUPPER`), for example `fileCAB`, `roseDOC`, `datBOX`, `callSPOT`.
 - [ ] **One top bar.** The window has a single top bar owned by Rosewood OS: the ROM's cartridge icon, its title, and the window controls. No stacked toolbars, breadcrumb bars, or button bars underneath.
 - [ ] **Cartridge menu.** Clicking the cartridge icon opens **Dress-up…**, **Open Help booklet** (only when a booklet exists), and **Restart ROM**.
-- [ ] **Calm left rail.** Places and connectors, plus a compact search. The rail collapses, and the button that collapses it expands it again.
+- [ ] **Calm left rail.** Places and connectors, plus a compact search. The rail collapses, and the button that collapses it expands it again. When it is collapsed, the toggle stays in the same spot and a slim collapsed rail strip stays visible.
 - [ ] **Spacious canvas.** One primary action, drawn with the `--dex-role-cta-*` tokens, and one quiet `⋯` menu for rare utilities. Signature everyday actions stay visible on the canvas.
 - [ ] **Tokens, not hardcoded colors.** Every surface, edge, and ink reads a Mira DSC `--dex-role-*` token, so one `.dsc` dresses the desk and every ROM.
 - [ ] **No bright yellow slabs.** Primary buttons are smoked antique-brass glass in Orbital Obsidian and muted antique bronze in Solar Alabaster.
@@ -33,7 +33,7 @@ Before you call a ROM ready for Rosewood OS, walk this list:
 - [ ] **Shared icons.** Actions use the shared SVG action-icon vocabulary, including beside labels in right-click menus.
 - [ ] **Right-click menus.** 27px rows, 12px type, a crisp 1px rim, an icon beside every action, and spellcheck suggestions in text fields.
 - [ ] **No native chrome.** No browser `title` tooltips and no `alert`, `confirm`, or `prompt` dialogs. Use `data-tip` and the Rosewood modal.
-- [ ] **Toasts.** Transient messages go through the standardized top-center toast, and meaningful actions are recorded in the session log.
+- [ ] **Toasts.** Transient messages go through the standardized top-center toast, and meaningful actions are recorded in the session log. A hosted ROM forwards its toasts to that host bus with `postMessage`. Mira Terminal session logs are saved to disk as browsable history, and the terminal button uses the backwards-K glyph.
 - [ ] **Keyboard.** Everyday actions have shortcuts, and the ROM can show its shortcut list.
 - [ ] **Your files stay yours.** User documents live in `my-files/`; per-ROM working data lives in `app-data/<rom>/`. Updates replace code, never data.
 - [ ] **Release gate.** Audit the change against the previous version so no feature or mental model is silently dropped, then verify every interactive state with live screenshots in both Orbital Obsidian and Solar Alabaster.

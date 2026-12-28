@@ -93,6 +93,14 @@ window.RosewoodLog?.add("Opened notes.rosedoc"); // session log only, no toast
 
 Toast messages are plain sentences. Never show raw errors, paths, or internal names.
 
+**Host toast forwarding (locked Dec 27, 2026).** A ROM seated inside a Rosewood OS window forwards its toasts to the host with `postMessage`, so they land on Rosewood OS's unified top-center toast bus. A toast must not stay trapped inside the ROM iframe, and a hosted ROM must not also draw its own local toast. Every forwarded toast is logged to Mira Terminal.
+
+```js
+window.parent.postMessage({ type: "rosewood:toast", message: "Renamed", kind: "success", rom: "cc.sht", source: "roseCELL" }, "*");
+```
+
+**Mira Terminal history and icon (locked Dec 27, 2026).** Mira Terminal session logs are saved to disk as browsable history, so an earlier session can be looked back on. The Mira Terminal button and prompt use the custom SVG backwards-K glyph, not the corner arrow.
+
 **Mira Terminal** (`ver. ʞ`) is the desk's terminal. It opens and closes with `~`, or `Ctrl+~` from inside a ROM, and from its dock icon. Its **Session log** toggle shows or hides a live, timestamped changelog of desk actions and toasts, so anything a ROM reports through the toast or log bridge becomes part of the session's story.
 
 Commands include:
@@ -167,4 +175,6 @@ Single-letter shortcuts must not fire while the person is typing in a text field
 - [ ] Right-click menus use 27px rows, 12px type, a 1px rim, and an icon per action; text fields keep spellcheck.
 - [ ] No `title` attributes used as tooltips; no `alert`, `confirm`, or `prompt`.
 - [ ] Toasts go through the standardized top-center toast; meaningful actions reach the session log.
+- [ ] A hosted ROM forwards its toasts to the host toast bus with `postMessage`, and does not keep a second local toast.
+- [ ] Mira Terminal session logs are saved to disk as browsable history, and the terminal button uses the backwards-K glyph.
 - [ ] Everyday actions have keyboard shortcuts, and the shortcut list can be shown.
