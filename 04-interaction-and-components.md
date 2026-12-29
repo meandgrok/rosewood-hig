@@ -13,6 +13,14 @@ If a button opens a panel, drawer, settings view, menu, popover, or expanded sec
 
 Reflect the state with `aria-expanded`, and style the open state with `--dex-role-select`.
 
+## 1a. Form toggles and inline forms (locked Dec 28, 2026)
+
+Form toggles share one consistent style across a ROM, and forms open inline rather than in popovers.
+
+- Every control that opens a form inside a ROM uses the same quiet toggle style (for example the quiet bronze pill with a `+` that becomes `−` while open), even if one used to be a dotted-underline link and another a button.
+- The form opens inline, directly under the toggle that opened it, and pushes the content below it down. It does not float over the ROM as a popover or modal.
+- The toggle keeps toggle symmetry and sets `aria-expanded`.
+
 ## 2. Hide unavailable actions
 
 Never show a button or option that cannot be completed in the current state. Hide it; do not show it disabled or greyed out.
@@ -201,6 +209,7 @@ The bridge sends `window.parent.postMessage({ desk: "cc.srf", t: "active", path,
 ## Interaction checklist
 
 - [ ] Every opener is also a closer.
+- [ ] Form toggles share one consistent style across a ROM, and forms open inline rather than in popovers.
 - [ ] No disabled or unreachable controls are visible.
 - [ ] Actions use the shared SVG icons.
 - [ ] Right-click menus use 27px rows, 12px type, a 1px rim, and an icon per action; text fields keep spellcheck.
