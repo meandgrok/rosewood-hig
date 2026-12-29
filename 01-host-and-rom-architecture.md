@@ -41,10 +41,11 @@ rosewood/
 | `app-data/<rom>/` | A place named after the ROM, for example `datBOX` | Data a ROM keeps for itself: indexes, caches, settings, connector lists. Each ROM gets its own subfolder named with its Alice Case name. |
 | `help/` | **Help** | Help booklets, one folder per booklet. |
 
-Two rules follow from this layout:
+Three rules follow from this layout:
 
 1. **Code and data are separate.** A `.rom` update replaces a ROM's code. It never deletes or overwrites anything under `my-files/` or `app-data/`.
 2. **Connectors are places.** A connector is a named folder on the machine. `fileCAB` lists connectors as Places in its left rail, and it automatically offers each per-ROM folder inside `app-data/` as a Place, using the folder's own name. A ROM that keeps working files should put them in `app-data/<rom>/` so the person can find them from `fileCAB` without configuring anything.
+3. **One shared folder list (locked December 29, 2026).** Every ROM that has files registers its folder in the desk's shared folder list automatically, without the person setting anything up. `fileCAB` is where the person sees and edits that list, and `fileFIND` searches the same folders. No ROM keeps a separate list of its own. For example, `datBOX` cards appear in `fileCAB` and can be found in `fileFIND` as soon as `datBOX` is installed. Each folder is listed once, and a folder the person removes from the list stays removed, with its files left on disk. Private content, such as locked `roseDIARY` entries, must never be readable through `fileCAB`, `sideCAB`, or `fileFIND`.
 
 The host creates `my-files/` and `app-data/` on a fresh desk. A ROM can find them through the environment variables `ROSEWOOD_MY_FILES_DIR` and `ROSEWOOD_APP_DATA_DIR` when it runs inside Rosewood OS. A ROM that also runs on its own may fall back to a local `store/` folder, as `fileCAB` does.
 

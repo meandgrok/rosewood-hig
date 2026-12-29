@@ -41,6 +41,7 @@ Before you call a ROM ready for Rosewood OS, walk this list:
 - [ ] **`sideCAB` selection.** Selecting or opening a `roseDOC` or cabinet-backed item (including in `datBOX`) broadcasts it to `sideCAB` through the desk, and clearing the selection clears `sideCAB`.
 - [ ] **Keyboard.** Everyday actions have shortcuts, and the ROM can show its shortcut list.
 - [ ] **Your files stay yours.** User documents live in `my-files/`; per-ROM working data lives in `app-data/<rom>/`. Updates replace code, never data.
+- [ ] **One shared folder list.** A ROM with files registers its folder automatically, so it appears in `fileCAB` and is searchable in `fileFIND` with no setup.
 - [ ] **Release gate.** Audit the change against the previous version so no feature or mental model is silently dropped, then verify every interactive state with live screenshots in both Orbital Obsidian and Solar Alabaster.
 
 ## How to reference this handbook
