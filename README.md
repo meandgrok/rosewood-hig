@@ -6,10 +6,13 @@ Rosewood OS is a small, luxurious operating surface for **Pocket ROMs**: compact
 
 This handbook is the shared design language for that desk. It explains how the Rosewood OS host works, how to build a Pocket ROM that belongs on it, and the interface rules that make every ROM feel like part of the same posh system. Read it the way you would read a classic platform Human Interface Guidelines: as the standard your ROM is measured against, and as a set of decisions already made so you can spend your care on what your ROM is for.
 
+> **Core principle: [Drive it with Grok](00-drive-it-with-grok.md).** Drive it with Grok sits at the very top of Rosewood (locked December 28, 2026). The host surface itself must be drivable by Grok, and every ROM ships an AIDM-style Drive it with Grok manual. Read that chapter first.
+
 ## Contents
 
 | Chapter | What it covers |
 |---|---|
+| [00 · Drive it with Grok](00-drive-it-with-grok.md) | **Core principle.** The drivable host surface, and the Drive it with Grok manual every ROM ships: packaging, required sections, shared behavior, the command contract, and the Drive manual release gate. |
 | [01 · Host and ROM architecture](01-host-and-rom-architecture.md) | The desk host, the portable Model 2 folders, Alice Case naming, the Start Menu shelves, one repo per ROM, `.rom` releases, version maturity, and how to build and test a Pocket ROM. |
 | [02 · Chrome and layout](02-chrome-and-layout.md) | Option 1: Cartridge Menu + Clean Canvas. One top bar, the cartridge menu, the calm left rail, the spacious canvas, and the anti-hamburger-cramming rule. |
 | [03 · Mira DSC and the visual bar](03-mira-dsc-and-visual-bar.md) | The luxury default skins versus community `.dsc` packs, and the locked Mira DSC token reference, including the quiet brass and bronze primary button. |
@@ -21,6 +24,7 @@ This handbook is the shared design language for that desk. It explains how the R
 
 Before you call a ROM ready for Rosewood OS, walk this list:
 
+- [ ] **Drive it with Grok.** The ROM ships `DRIVE.md` at its root to the standard in [00 · Drive it with Grok](00-drive-it-with-grok.md), and its README links to it.
 - [ ] **Name.** The display name is Alice Case (`lowerUPPER`), for example `fileCAB`, `roseDOC`, `datBOX`, `callSPOT`.
 - [ ] **One top bar.** The window has a single top bar owned by Rosewood OS: the ROM's cartridge icon, its title, and the window controls. No stacked toolbars, breadcrumb bars, or button bars underneath.
 - [ ] **Cartridge menu.** Clicking the cartridge icon opens **Dress-up…**, **Open Help booklet** (only when a booklet exists), and **Restart ROM**.

@@ -102,6 +102,7 @@ Look at the screenshots. Check them against the previous version's screenshots. 
 - [ ] Live screenshots of every interactive state, in Orbital Obsidian and Solar Alabaster, reviewed visually.
 - [ ] The quick checklist in the [README](README.md) passes.
 - [ ] The release notes are written in plain English.
+- [ ] Drive manual: the ROM ships `DRIVE.md` to the [Drive it with Grok](00-drive-it-with-grok.md) standard, its commands match the CLI's `--help`, and Proof has driven it through the Drive manual release gate on scratch data.
 - [ ] The version follows the maturity rule: `v0.x.x` while early, `v1.0.0` only for a tested, posh release.
 ## Mandatory HIG-First & Proof-First Gate (Locked Dec 27, 2026)
 
