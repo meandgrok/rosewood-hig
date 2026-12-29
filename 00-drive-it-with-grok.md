@@ -12,6 +12,7 @@ It is modeled on the AIDM protocol, whose manuals give a bot one entry point, ex
 2. **Every ROM ships a Drive it with Grok manual.** The manual is written for a bot that has never seen the ROM, and it teaches judgment, not just commands: read-first rules, ground truth, commands, worked examples, and guardrails.
 3. **The manual ships inside the `.rom`,** so it always matches the installed version.
 4. **The owner stays in charge.** Bots read freely, write what the owner asks for, and never move, trash, overwrite, or spend without the owner's own request.
+5. **Grok is surface-wide (added December 29, 2026).** Do not put a talk-to-Grok or typing box inside a ROM. The owner speaks to Grok from anywhere on the desk, and the ROM shows the result.
 
 ## Host surface driver (in progress)
 
