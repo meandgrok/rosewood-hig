@@ -206,6 +206,10 @@ The bridge sends `window.parent.postMessage({ desk: "cc.srf", t: "active", path,
 - Do not re-send the same selection on routine refreshes, and do not send a clear on startup before the ROM has shown any cabinet item, so opening a ROM does not wipe what `sideCAB` shows.
 - A ROM running outside the desk has no `__DESK_EMBED`; skip the broadcast quietly.
 
+## 9. Color pickers use clrCAT
+
+Any ROM that lets you pick a color uses the clrCAT (`cc.clr`) system for it. The picker offers every catalog the user has saved in clrCAT, so their own palettes are always one click away, alongside a free pick. A ROM never ships its own separate palette store. If clrCAT isn't installed, the picker still works with a plain color field and offers to install clrCAT from the Store. (Kitten, Dec 30, 2026, after noticing roseIMG's picker didn't show her clrCAT catalogs.)
+
 ## Interaction checklist
 
 - [ ] Every opener is also a closer.
@@ -219,3 +223,4 @@ The bridge sends `window.parent.postMessage({ desk: "cc.srf", t: "active", path,
 - [ ] Mira Terminal session logs are saved to disk as browsable history, and the terminal button uses the backwards-K glyph.
 - [ ] Everyday actions have keyboard shortcuts, and the shortcut list can be shown.
 - [ ] Selecting or opening a `roseDOC` or cabinet-backed item broadcasts `{ desk: "cc.srf", t: "active", path }` to the desk, and leaving it broadcasts an empty `path`, so `sideCAB` follows the selection.
+- [ ] Any color picker uses clrCAT and lists every saved clrCAT catalog.
