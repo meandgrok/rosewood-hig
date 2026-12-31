@@ -93,6 +93,10 @@ Ask of every action: is this something people do every day in this ROM? If yes, 
 | `.rw-btn-primary` | The single primary action. |
 | `.rw-overflow-btn` | The quiet `⋯` trigger. |
 
+## Themed scrollbars (strict, Dec 30, 2026)
+
+Every scrollbar in every ROM is themed to the active Rosewood skin, in Obsidian and Alabaster: track, thumb, and hover state, using skin tokens (`::-webkit-scrollbar` plus `scrollbar-color` and `scrollbar-width`). A default OS scrollbar anywhere, including inside panels, textareas, and popped windows, is a release blocker. (Kitten, after spotting an unthemed scrollbar in roseDIARY.)
+
 ## Adoption checklist
 
 - [ ] Exactly one top bar, owned by Rosewood OS.
